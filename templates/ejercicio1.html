@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ejercicio 1 - Cálculo de compras{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta">
+    <h1>Calculo de compras</h1>
+
+    <form method="POST" action="{{ url_for('ejercicio1') }}">
+        <label for="nombre">Ingresa tu nombre</label>
+        <input type="text" id="nombre" name="nombre" value="{{ datos.get('nombre', '') }}" required>
+
+        <label for="edad">Ingresa tu edad</label>
+        <input type="number" id="edad" name="edad" min="0" value="{{ datos.get('edad', '') }}" required>
+
+        <label for="cantidad">Ingresa la cantidad de tarros de pintura a comprar</label>
+        <input type="number" id="cantidad" name="cantidad" min="0" value="{{ datos.get('cantidad', '') }}" required>
+
+        <button type="submit" class="boton">Calcular</button>
+    </form>
+
+    {% if error %}
+        <p class="mensaje error">{{ error }}</p>
+    {% endif %}
+
+    {% if resultado %}
+        <div class="resultado">
+            <p>Nombre del cliente: {{ resultado.nombre }}</p>
+            <p>Total sin descuento: ${{ resultado.total }}</p>
+            <p>El descuento es ({{ resultado.porcentaje }}%): ${{ resultado.descuento }}</p>
+            <p>El total a pagar es de: ${{ resultado.a_pagar }}</p>
+        </div>
+    {% endif %}
+
+    <a class="volver" href="{{ url_for('index') }}">&larr; Volver al menú</a>
+</div>
+{% endblock %}
