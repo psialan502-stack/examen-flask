@@ -1,2 +1,2 @@
 Enlace del repositorio GitHub:
-https://github.com/TU-USUARIO/TU-REPOSITORIO
+https://github.com/psialan502-stack/examen-flask
